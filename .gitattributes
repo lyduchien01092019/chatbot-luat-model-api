@@ -1,0 +1,4 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+demo/datatin_vector/index.faiss filter=lfs diff=lfs merge=lfs -text
+demo/datatin_vector/index.pkl filter=lfs diff=lfs merge=lfs -text

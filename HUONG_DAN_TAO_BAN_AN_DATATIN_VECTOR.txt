@@ -1,0 +1,29 @@
+HƯỚNG DẪN CHỨC NĂNG TẠO BẢN ÁN TỪ demo/datatin_vector
+
+Đã thêm chức năng:
+1. Backend FastAPI:
+   - Endpoint mới: POST /api/chatbot/generate-judgment/
+   - Endpoint này dùng demo/datatin_vector để tìm bản án tương tự.
+   - Vì demo/datatin_vector được build bằng local embedding 384 chiều, code luôn dùng:
+     sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+     để search vector này.
+   - Không dùng OpenAI/Gemini embedding để search demo/datatin_vector, tránh lỗi dimension 384/1536.
+
+2. Frontend Laravel/PHP:
+   - Route mới: POST /user/judgment
+   - Trong trang /chat có nút "Tạo bản án" ở panel bên trái.
+   - Bấm "Tạo bản án", nhập dữ liệu vụ án, hệ thống gọi backend để sinh dự thảo bản án.
+   - Kết quả vẫn được lưu vào lịch sử chat của người dùng.
+
+Cài thư viện backend:
+   cd Model_API_Base_2
+   .\venv\Scripts\activate
+   pip install -r requirements.txt
+
+Lưu ý:
+- Lần đầu chạy local embedding có thể tải model sentence-transformers, cần internet.
+- Nếu máy chưa có torch/sentence-transformers, bắt buộc cài requirements mới.
+- demo/datatin_vector phải có index.faiss và index.pkl.
+- Nếu muốn đổi đường dẫn vector, có thể thêm vào .env:
+  JUDGMENT_VECTOR_PATH=demo/datatin_vector
+  LOCAL_EMBEDDING_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
